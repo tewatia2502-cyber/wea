@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Event</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #003366;
+            --secondary: #ff6600;
+            --bg: #f4f7f9;
+            --white: #ffffff;
+            --text: #333;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #001f3f 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 10px 0 0;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+            max-width: 1300px;
+            margin: -30px auto 40px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.4rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 20px;
+            background-color: #1a9c3b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #147a2e;
+            transform: translateY(-2px);
+        }
+
+        /* Search Bar styling */
+        .search-box {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .search-box input {
+            padding-left: 40px;
+            background: #f9f9f9;
+        }
+
+        .event-box {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            position: relative;
+            border: 1px solid #edf2f7;
+            transition: 0.3s;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .event-box:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-color: var(--primary);
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            opacity: 0.5;
+        }
+
+        .delete-btn:hover { opacity: 1; color: #dc3545; }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .bg-security { background: #fee2e2; color: #dc2626; }
+        .bg-housekeeping { background: #dcfce7; color: #16a34a; }
+        .bg-manpower { background: #dbeafe; color: #2563eb; }
+        .bg-staffing { background: #fef9c3; color: #854d0e; }
+
+        .top-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .btn-sample { background-color: var(--secondary); width: auto; }
+        .btn-clear { background-color: #dc3545; width: auto; }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+            header h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>💼 Smart Event Dashboard</h1>
+        </header>
+
+    <div class="container">
+
+        <!-- LEFT -->
+        <div class="card">
+            <h2>Add New Event</h2>
+
+            <label>Job Title / Role</label>
+            <input type="text" id="title">
+
+            <label>Deadline Date</label>
+            <input type="date" id="date">
+
+            <label>Category</label>
+            <select id="category">
+                <option>Security Guard</option>
+                <option>Housekeeping</option>
+                <option>Manpower Supply</option>
+                <option>Staffing</option>
+            </select>
+
+            <label>Job Description</label>
+            <textarea id="description" rows="3"></textarea>
+
+            <button onclick="addEvent()">Create Posting</button>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="card">
+            <div class="top-buttons">
+                <button class="btn-clear" onclick="clearEvents()">Clear All</button>
+                <button class="btn-sample" onclick="addSample()">Load Samples</button>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search by job title or category..." onkeyup="filterJobs()">
+            </div>
+
+            <h2>Active Requirements</h2>
+            <div id="eventList">
+                <p class="empty">No active requirements. Add your first one!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let jobsArray = [];
+
+        // Page load hote hi data fetch karein
+        window.onload = function() {
+            const savedData = localStorage.getItem('jobEventsData');
+            if (savedData) {
+                jobsArray = JSON.parse(savedData);
+                renderJobs(jobsArray);
+            }
+        };
+
+        function saveToLocal() {
+            localStorage.setItem('jobEventsData', JSON.stringify(jobsArray));
+        }
+
+        function addEvent() {
+    let title = document.getElementById("title").value;
+    let date = document.getElementById("date").value;
+    let category = document.getElementById("category").value;
+    let desc = document.getElementById("description").value;
+
+    if (title === "" || date === "") {
+        alert("Please fill Title and Date");
+        return;
+    }
+
+    const newJob = {
+        id: Date.now(),
+        title,
+        date,
+        category,
+        desc
+    };
+
+    jobsArray.unshift(newJob);
+    renderJobs(jobsArray);
+
+    // Reset inputs
+    document.getElementById("title").value = "";
+    document.getElementById("date").value = "";
+    document.getElementById("description").value = "";
+    saveToLocal();
+}
+
+function renderJobs(data) {
+    let list = document.getElementById("eventList");
+    list.innerHTML = "";
+
+    if (data.length === 0) {
+        list.innerHTML = "<p class='empty'>No active requirements found.</p>";
+        return;
+    }
+
+    data.forEach(job => {
+        const badgeClass = "bg-" + job.category.toLowerCase().replace(" ", "-");
+        list.innerHTML += `
+            <div class="event-box">
+                <span class="delete-btn" onclick="removeEvent(${job.id})">🗑️</span>
+                <span class="badge ${badgeClass}">${job.category}</span>
+                <h3 style="margin: 0 0 10px 0; color: #003366;">${job.title}</h3>
+                <p style="font-size: 0.85rem; color: #666; margin-bottom: 5px;">📅 <b>Deadline:</b> ${job.date}</p>
+                <p style="font-size: 0.9rem; line-height: 1.4;">${job.desc}</p>
+            </div>`;
+    });
+}
+
+function removeEvent(id) {
+    jobsArray = jobsArray.filter(job => job.id !== id);
+    renderJobs(jobsArray);
+    saveToLocal();
+}
+
+function clearEvents() {
+    if(confirm("Are you sure you want to delete all postings?")) {
+        jobsArray = [];
+        renderJobs(jobsArray);
+        localStorage.removeItem('jobEventsData');
+    }
+}
+
+function addSample() {
+    let samples = [
+        { id: 1, title: "Night Security Guard (Noida)", date: "2024-12-30", category: "Security Guard", desc: "Urgent 10 guards needed for electronic factory." },
+        { id: 2, title: "Office Cleaner", date: "2024-12-25", category: "Housekeeping", desc: "Experienced staff for corporate office in Gurgaon." },
+        { id: 3, title: "Warehouse Loader", date: "2025-01-05", category: "Manpower Supply", desc: "Day shift only, heavy lifting involved." }
+    ];
+
+    jobsArray = [...samples, ...jobsArray];
+    renderJobs(jobsArray);
+    saveToLocal();
+}
+
+function filterJobs() {
+    const term = document.getElementById("searchInput").value.toLowerCase();
+    const filtered = jobsArray.filter(job => 
+        job.title.toLowerCase().includes(term) || 
+        job.category.toLowerCase().includes(term)
+    );
+    renderJobs(filtered);
+}
+    </script>
+</body>
+</html>
